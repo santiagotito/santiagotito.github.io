@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://santiagotito.github.io/sitemap.xml
