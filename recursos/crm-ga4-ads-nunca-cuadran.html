@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WJRPF2ND');</script>
+<!-- End Google Tag Manager -->
+
+<title>Qué diferencia en tus números es normal (y cuál es una alarma) — Santiago Tito</title>
+<meta name="description" content="Por qué tu CRM, tu GA4 y tus plataformas de ads nunca muestran el mismo número de conversiones, qué diferencia es aceptable y cuál es una alarma. Un método de 3 pasos para definir tu rango de tolerancia. Por Santiago Tito.">
+<meta name="author" content="Santiago Tito">
+<link rel="canonical" href="https://santiagotito.github.io/recursos/crm-ga4-ads-nunca-cuadran.html">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="conciliación de datos, CRM, GA4, Google Ads, Meta Ads, ventanas de atribución, conversiones, rango aceptable, medición de marketing">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qué diferencia en tus números es normal (y cuál es una alarma)">
+<meta property="og:description" content="No busques que CRM, GA4 y ads cuadren al 100%. Entendé por qué difieren y definí qué diferencia es normal y cuál es una alarma.">
+<meta property="og:url" content="https://santiagotito.github.io/recursos/crm-ga4-ads-nunca-cuadran.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Article",
+  "headline":"Qué diferencia en tus números es normal (y cuál es una alarma)",
+  "description":"Por qué tu CRM, tu GA4 y tus plataformas de ads nunca dan el mismo número, qué diferencia es aceptable y un método de 3 pasos para definir tu rango de tolerancia.",
+  "author":{"@type":"Person","name":"Santiago Tito","url":"https://santiagotito.github.io/"},
+  "publisher":{"@type":"Person","name":"Santiago Tito"},
+  "inLanguage":"es",
+  "about":["Conciliación de datos","CRM","GA4","Atribución","Conversiones"],
+  "mainEntityOfPage":"https://santiagotito.github.io/recursos/crm-ga4-ads-nunca-cuadran.html"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0d0d0f; --ink:#ece9e2; --mut:#8a867d; --faint:#575349;
+    --line:rgba(236,233,226,.14); --amber:#c9a24b;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--amber);color:#0d0d0f}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .read-wrap{max-width:720px;margin:0 auto;padding:0 32px}
+
+  .kicker{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+
+  .top{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+  .top .name{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+  .top nav{display:flex;gap:28px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .top nav a:hover{color:var(--amber)}
+  @media(max-width:640px){.top nav{display:none}}
+
+  .art-head{padding:clamp(60px,11vw,120px) 0 clamp(36px,6vw,56px);border-bottom:1px solid var(--line)}
+  .art-head .cat{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:1rem}
+  .art-head h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.03;letter-spacing:-.02em;margin:20px 0 26px}
+  .art-head .dek{font-family:var(--serif);font-weight:300;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.4;color:var(--mut)}
+  .byline{display:flex;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .byline b{color:var(--ink);font-weight:600}
+
+  article{padding:clamp(44px,7vw,72px) 0 20px}
+  article h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;letter-spacing:-.01em;margin:52px 0 20px}
+  article h2 .n{font-style:italic;color:var(--amber);margin-right:.4em}
+  article p{font-size:1.1rem;color:#d7d3ca;margin:0 0 22px}
+  article p.lead{font-size:1.22rem;color:var(--ink)}
+  article strong{color:var(--ink);font-weight:600}
+  article em{color:var(--amber);font-style:italic}
+  .tell{margin:22px 0 10px;padding:18px 24px;border:1px solid var(--line);border-left:2px solid var(--amber)}
+  .tell b{display:block;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+  .tell p{font-size:1.02rem;margin:0;color:#cfcbc2}
+  blockquote{border-left:2px solid var(--amber);padding:6px 0 6px 26px;margin:38px 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.35;color:var(--ink)}
+
+  /* pasos accionables */
+  .step{display:flex;gap:22px;margin:26px 0;align-items:flex-start}
+  .step .num{font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--amber);line-height:1;flex-shrink:0;min-width:46px}
+  .step .body h4{font-family:var(--sans);font-weight:600;font-size:1.12rem;color:var(--ink);margin:4px 0 8px}
+  .step .body p{font-size:1.05rem;margin:0;color:#cfcbc2}
+
+  /* tabla de rango */
+  .rng{margin:30px 0;border:1px solid var(--line)}
+  .rng .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line)}
+  .rng .row:last-child{border-bottom:none}
+  .rng .lvl{font-family:var(--sans);font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .rng .ok{color:#8bbf8b}
+  .rng .warn{color:#c9a24b}
+  .rng .bad{color:#cf7d6a}
+  .rng .desc{font-size:1rem;color:#cfcbc2;text-align:right}
+
+  .cta{margin:70px auto 0;max-width:720px;padding:46px 0 10px;border-top:1px solid var(--line)}
+  .cta h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;letter-spacing:-.01em}
+  .cta h3 em{font-style:italic;color:var(--amber)}
+  .cta p{color:var(--mut);margin-top:16px;font-size:1.05rem;max-width:52ch}
+  .cta-links{margin-top:30px;display:flex;flex-direction:column;gap:2px;max-width:420px}
+  .cta-links a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:1.05rem;transition:.25s}
+  .cta-links a:hover{padding-left:10px;color:var(--amber)}
+  .cta-links a span{color:var(--faint);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+
+  .back{display:inline-flex;align-items:center;gap:10px;margin:60px 0 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:gap .25s}
+  .back:hover{gap:16px;color:var(--amber)}
+
+  footer{padding:50px 0;margin-top:70px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--faint);font-size:.8rem;letter-spacing:.06em;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJRPF2ND"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="wrap">
+  <div class="top">
+    <a class="name" href="../index.html">Santiago Tito</a>
+    <nav>
+      <a href="../index.html#trabajo">Qué hago</a>
+      <a href="index.html">Recursos</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</div>
+
+<div class="read-wrap">
+  <div class="art-head">
+    <span class="cat">Medición · Conciliación</span>
+    <h1>Tus números no cuadran: qué diferencia es normal y cuál es una alarma</h1>
+    <p class="dek">Tu CRM, tu GA4 y tus plataformas de ads nunca dan el mismo número para la misma venta. La reacción típica es pelearte hasta que cuadren. La correcta es entender por qué difieren y definir cuánta diferencia podés tolerar —antes de preocuparte.</p>
+    <div class="byline">
+      <span>Por <b>Santiago Tito</b></span>
+      <span>Quito, Ecuador</span>
+      <span>6 min de lectura</span>
+    </div>
+  </div>
+</div>
+
+<article class="read-wrap">
+  <p class="lead">Google Ads dice 50 conversiones. Meta se cuelga 38. GA4 marca 29. Y tu CRM —el que de verdad cobra— tiene 24 ventas. Cuatro fuentes, cuatro números, la misma campaña. ¿Quién miente?</p>
+
+  <p>Ninguno. Y ese es el punto que cuesta aceptar: <strong>no están midiendo lo mismo, ni en el mismo momento, ni con la misma regla.</strong> Perseguir que los cuatro den idéntico es perseguir algo que no existe. El trabajo no es hacerlos coincidir: es saber por qué difieren y cuánta diferencia podés tolerar antes de preocuparte.</p>
+
+  <h2><span class="n">01</span>Por qué nunca dan el mismo número</h2>
+  <p>Hay tres razones de fondo, y no son errores: son diseños distintos.</p>
+
+  <p><strong>Ventanas de atribución diferentes.</strong> Meta, por defecto, se cuelga una venta si la persona vio o tocó el anuncio hasta <em>7 días</em> antes. Google usa su propia ventana. GA4, otra. Tu CRM no usa ninguna: registra la venta el día que entró la plata. La misma compra cae en días distintos según quién la cuente.</p>
+
+  <p><strong>Momento del conteo distinto.</strong> La plataforma de ads cuenta cuando se dispara el evento en la web (un “compra iniciada” o un “pago”). Tu CRM cuenta cuando la venta se <em>confirma</em> —después de que no se cayó el pago, no hubo devolución, no era una prueba. Entre el clic optimista y la plata confirmada siempre se pierden algunos.</p>
+
+  <p><strong>Identidad y consentimiento.</strong> Cookies bloqueadas, gente que rechaza el consentimiento, alguien que empieza en el celular y termina en la computadora. Cada plataforma rellena esos huecos con su propio modelado. Donde una “adivina” una conversión, otra la deja afuera.</p>
+
+  <blockquote>Cuatro herramientas que miden distinto no se contradicen: te dan cuatro ángulos del mismo hecho.</blockquote>
+
+  <h2><span class="n">02</span>El error de novato: buscar el 100%</h2>
+  <p>Quien recién empieza gasta semanas tratando de que GA4 y Meta den el mismo número al decimal. No va a pasar nunca, y mientras tanto no toma ninguna decisión. El profesional hace lo contrario: elige <strong>una fuente como la verdad</strong>, y mide a las demás <em>contra</em> ella con un margen definido de antemano.</p>
+  <p>¿Cuál es la verdad? Casi siempre, <strong>el dinero real</strong>: tu CRM o tu sistema de cobro. Es el único que no se infla —ahí la venta existe solo si alguien pagó. Las plataformas de ads son optimistas por diseño (tienen que mostrar que funcionan). Tu caja no tiene incentivo de mentir.</p>
+
+  <h2><span class="n">03</span>Qué diferencia es aceptable</h2>
+  <p>No hay un número mágico igual para todos —depende de tu volumen, tu ciclo de venta y tus ventanas. Pero como punto de partida, esta es la lectura que uso:</p>
+
+  <div class="rng">
+    <div class="row"><span class="lvl ok">Normal · ±10-15%</span><span class="desc">Diferencia esperable entre plataforma y CRM. Se explica y se vive con ella.</span></div>
+    <div class="row"><span class="lvl warn">Vigilar · 15-30%</span><span class="desc">Revisá ventanas de atribución y definición de conversión. Puede ser real, puede ser un ajuste.</span></div>
+    <div class="row"><span class="lvl bad">Alarma · +30-50%</span><span class="desc">Algo está roto: conteo doble, evento mal puesto o una venta de prueba contada como real.</span></div>
+  </div>
+  <p>La clave no es memorizar estos porcentajes: es que vos tengas <em>tu</em> rango, medido con tus propios datos. Ahí va el accionable.</p>
+
+  <h2>El accionable: definí tu rango en 3 pasos</h2>
+
+  <div class="step">
+    <span class="num">1</span>
+    <div class="body">
+      <h4>Elegí tu fuente de la verdad</h4>
+      <p>Decidí cuál es tu número real de ventas: tu CRM, tu pasarela de pago o tu caja. Esa es la referencia contra la que vas a medir todo lo demás. Una sola, fija.</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="num">2</span>
+    <div class="body">
+      <h4>Comparala en igualdad de condiciones</h4>
+      <p>Tomá el mismo período y la misma definición de “conversión” en las dos. No compares “compras iniciadas” de Meta contra “ventas confirmadas” del CRM: es distinto. Mismo rango de fechas, mismo hecho.</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="num">3</span>
+    <div class="body">
+      <h4>Medí la diferencia durante 4 semanas</h4>
+      <p>Anotá cada semana cuánto se desvía cada plataforma de tu fuente de la verdad. Al mes tenés tu <strong>línea base</strong>: “Meta suele inflar un 20%, Google un 12%”. A partir de ahí, lo que importa no es la diferencia en sí —es cuándo se <em>sale</em> de esa línea base. Eso es tu alarma.</p>
+    </div>
+  </div>
+
+  <div class="tell"><b>El hábito que lo sostiene</b><p>Una vez al mes, cruzá un solo número: ventas del CRM contra conversiones de cada plataforma. Dos minutos. Si la desviación es la de siempre, dormís tranquilo. Si se disparó, lo cazás antes de tomar una decisión cara con un dato roto.</p></div>
+
+  <h2>En una línea</h2>
+  <p>Dejá de pelear por que cuadren. Elegí la fuente que cobra como tu verdad, aprendé cuánto se desvía cada plataforma en condiciones normales, y preocupate solo cuando alguna se sale de esa línea. Esa es la diferencia entre mirar cuatro pantallas con ansiedad y leer cuatro ángulos con criterio.</p>
+</article>
+
+<div class="cta">
+  <h3>¿Tus números no cierran y no sabés si es <em>normal</em> o un problema?</h3>
+  <p>Es justo lo que hago: cruzo tus plataformas con tus ventas reales, encuentro dónde se duplica o se pierde, y te dejo un rango de tolerancia claro para que sepas cuándo preocuparte y cuándo no. Hablemos.</p>
+  <div class="cta-links">
+    <a href="https://wa.me/593987771778" target="_blank" rel="noopener">WhatsApp <span>+593 98 777 1778</span></a>
+    <a href="../index.html#contacto">Más formas de contacto <span>Contacto</span></a>
+  </div>
+  <a class="back" href="index.html">←&nbsp; Ver todos los recursos</a>
+</div>
+
+<footer class="wrap">
+  <span>Santiago Tito — Data &amp; AI</span>
+  <span>Quito, Ecuador · © <span id="y"></span></span>
+</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
