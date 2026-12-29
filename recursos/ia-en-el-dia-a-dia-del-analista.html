@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WJRPF2ND');</script>
+<!-- End Google Tag Manager -->
+
+<title>Cómo uso IA en mi día a día de analista (y qué nunca le delego) — Santiago Tito</title>
+<meta name="description" content="La IA no reemplaza al analista: le da superpoderes al que sabe qué pedir. Qué tareas delego a la inteligencia artificial, cuáles nunca, y el riesgo que casi nadie menciona. Por Santiago Tito.">
+<meta name="author" content="Santiago Tito">
+<link rel="canonical" href="https://santiagotito.github.io/recursos/ia-en-el-dia-a-dia-del-analista.html">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="inteligencia artificial, analista de datos, IA generativa, automatización, productividad, SQL, prompts, análisis de datos">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo uso IA en mi día a día de analista (y qué nunca le delego)">
+<meta property="og:description" content="La IA no reemplaza al analista. Le da superpoderes al que entiende qué medir. Esto es lo que delego y lo que jamás.">
+<meta property="og:url" content="https://santiagotito.github.io/recursos/ia-en-el-dia-a-dia-del-analista.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Article",
+  "headline":"Cómo uso IA en mi día a día de analista (y qué nunca le delego)",
+  "description":"Qué tareas delego a la inteligencia artificial como analista, cuáles no, y el riesgo que casi nadie menciona.",
+  "author":{"@type":"Person","name":"Santiago Tito","url":"https://santiagotito.github.io/"},
+  "publisher":{"@type":"Person","name":"Santiago Tito"},
+  "inLanguage":"es",
+  "about":["Inteligencia artificial","Análisis de datos","Productividad","Automatización"],
+  "mainEntityOfPage":"https://santiagotito.github.io/recursos/ia-en-el-dia-a-dia-del-analista.html"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0d0d0f; --ink:#ece9e2; --mut:#8a867d; --faint:#575349;
+    --line:rgba(236,233,226,.14); --amber:#c9a24b;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--amber);color:#0d0d0f}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .read-wrap{max-width:720px;margin:0 auto;padding:0 32px}
+
+  .kicker{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+
+  .top{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+  .top .name{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+  .top nav{display:flex;gap:28px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .top nav a:hover{color:var(--amber)}
+  @media(max-width:640px){.top nav{display:none}}
+
+  .art-head{padding:clamp(60px,11vw,120px) 0 clamp(36px,6vw,56px);border-bottom:1px solid var(--line)}
+  .art-head .cat{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:1rem}
+  .art-head h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.03;letter-spacing:-.02em;margin:20px 0 26px}
+  .art-head .dek{font-family:var(--serif);font-weight:300;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.4;color:var(--mut)}
+  .byline{display:flex;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .byline b{color:var(--ink);font-weight:600}
+
+  article{padding:clamp(44px,7vw,72px) 0 20px}
+  article h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;letter-spacing:-.01em;margin:52px 0 20px}
+  article h2 .n{font-style:italic;color:var(--amber);margin-right:.4em}
+  article p{font-size:1.1rem;color:#d7d3ca;margin:0 0 22px}
+  article p.lead{font-size:1.22rem;color:var(--ink)}
+  article strong{color:var(--ink);font-weight:600}
+  article em{color:var(--amber);font-style:italic}
+  .tell{margin:22px 0 10px;padding:18px 24px;border:1px solid var(--line);border-left:2px solid var(--amber)}
+  .tell b{display:block;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+  .tell p{font-size:1.02rem;margin:0;color:#cfcbc2}
+  blockquote{border-left:2px solid var(--amber);padding:6px 0 6px 26px;margin:38px 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.35;color:var(--ink)}
+
+  .step{display:flex;gap:22px;margin:26px 0;align-items:flex-start}
+  .step .num{font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--amber);line-height:1;flex-shrink:0;min-width:46px}
+  .step .body h4{font-family:var(--sans);font-weight:600;font-size:1.12rem;color:var(--ink);margin:4px 0 8px}
+  .step .body p{font-size:1.05rem;margin:0;color:#cfcbc2}
+
+  .cta{margin:70px auto 0;max-width:720px;padding:46px 0 10px;border-top:1px solid var(--line)}
+  .cta h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;letter-spacing:-.01em}
+  .cta h3 em{font-style:italic;color:var(--amber)}
+  .cta p{color:var(--mut);margin-top:16px;font-size:1.05rem;max-width:52ch}
+  .cta-links{margin-top:30px;display:flex;flex-direction:column;gap:2px;max-width:420px}
+  .cta-links a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:1.05rem;transition:.25s}
+  .cta-links a:hover{padding-left:10px;color:var(--amber)}
+  .cta-links a span{color:var(--faint);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+
+  .back{display:inline-flex;align-items:center;gap:10px;margin:60px 0 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:gap .25s}
+  .back:hover{gap:16px;color:var(--amber)}
+
+  footer{padding:50px 0;margin-top:70px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--faint);font-size:.8rem;letter-spacing:.06em;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJRPF2ND"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="wrap">
+  <div class="top">
+    <a class="name" href="../index.html">Santiago Tito</a>
+    <nav>
+      <a href="../index.html#trabajo">Qué hago</a>
+      <a href="index.html">Recursos</a>
+      <a href="https://www.linkedin.com/in/santiago-tito-ai/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</div>
+
+<div class="read-wrap">
+  <div class="art-head">
+    <span class="cat">Innovación · IA</span>
+    <h1>Cómo uso IA en mi día a día (y qué nunca le delego)</h1>
+    <p class="dek">La inteligencia artificial no reemplaza al analista. Le da superpoderes al que ya sabe qué pedir. La diferencia entre ahorrar horas y publicar un error con seguridad está en saber qué soltar y qué no.</p>
+    <div class="byline">
+      <span>Por <b>Santiago Tito</b></span>
+      <span>Quito, Ecuador</span>
+      <span>5 min de lectura</span>
+    </div>
+  </div>
+</div>
+
+<article class="read-wrap">
+  <p class="lead">Cada semana alguien me pregunta si la IA va a reemplazar a los analistas. Mi respuesta corta: a los que solo copian y pegan números, sí. A los que entienden qué significan esos números, les acaba de dar una herramienta enorme. Yo estoy en el segundo grupo, y uso IA todos los días. Esto es cómo.</p>
+
+  <h2><span class="n">01</span>Lo que sí le delego</h2>
+  <p>Todo lo que es <strong>mecánico, repetitivo y verificable</strong>. Son las tareas que me comían horas y no aportaban criterio, solo tiempo:</p>
+
+  <p><strong>Escribir código de arranque.</strong> Un query SQL largo, una expresión regular para limpiar texto, una fórmula enredada. La IA me da el primer borrador en segundos; yo lo leo, lo corrijo y lo pruebo. Pasé de escribir desde cero a <em>revisar</em>, que es más rápido.</p>
+
+  <p><strong>Limpiar y ordenar datos.</strong> “Esta columna tiene fechas en tres formatos distintos, unifícalas.” Lo que antes era una tarde de buscar y reemplazar hoy es un pedido de dos líneas.</p>
+
+  <p><strong>El primer borrador de un reporte.</strong> Le doy los números y el contexto, y me devuelve una estructura. No la que entrego —la que me ahorra la página en blanco. El texto final lo pongo yo, porque yo sé qué importa.</p>
+
+  <p><strong>Explicarme algo que no entiendo.</strong> Un error raro, un concepto nuevo, una función que no conocía. Es el mejor profesor paciente que existe: le pregunto diez veces lo mismo y no se cansa.</p>
+
+  <blockquote>La IA me quitó las tareas que odiaba. No las que definen mi trabajo.</blockquote>
+
+  <h2><span class="n">02</span>Lo que nunca le delego</h2>
+  <p>El <strong>criterio</strong>. Y esto es lo que separa usar IA de que la IA te use a vos.</p>
+
+  <p>La IA no decide <em>qué</em> medir. No sabe que en tu negocio una “venta” se cuenta recién cuando se cobra, ni que esa campaña que se ve rentable en realidad canibaliza a otra. No conoce el contexto, la política interna, la historia del cliente. Eso lo pongo yo.</p>
+
+  <p>Tampoco le delego <strong>la decisión final ni la interpretación</strong>. La IA te tira un número y una explicación que suena perfecta. Pero “suena perfecta” no es “es correcta”. Entender si ese número tiene sentido, si se contradice con lo que sabés del negocio, si hay que desconfiar —ese es el trabajo del analista, y no se automatiza.</p>
+
+  <p>Dicho simple: la IA es un copiloto rapidísimo. Pero el que mira por la ventana, sabe a dónde vamos y decide cuándo frenar, sigo siendo yo.</p>
+
+  <h2><span class="n">03</span>El riesgo que casi nadie menciona</h2>
+  <p>La IA <strong>se equivoca con total seguridad</strong>. No te dice “no estoy seguro”: te inventa un dato, una fuente o un cálculo con la misma convicción con la que te da uno correcto. En el mundo de los datos, eso es peligrosísimo —un número inventado se ve igual de prolijo que uno real.</p>
+
+  <p>Por eso mi regla es simple e innegociable: <em>todo lo que me da la IA, lo verifico antes de usarlo.</em> El query lo corro y comparo. El dato lo cruzo con la fuente. El cálculo lo reviso. La IA acelera el camino; la responsabilidad de que el número sea correcto sigue siendo mía.</p>
+
+  <div class="tell"><b>La regla de oro</b><p>Usá la IA para hacer más rápido lo que ya sabés verificar. Nunca para producir algo que no podrías revisar. Si no entendés lo suficiente como para detectar cuándo se equivoca, todavía no delegues esa tarea.</p></div>
+
+  <h2>Cómo empezar sin romper nada</h2>
+
+  <div class="step">
+    <span class="num">1</span>
+    <div class="body">
+      <h4>Elegí una tarea aburrida y repetible</h4>
+      <p>No arranques por lo importante. Empezá por eso que hacés igual todas las semanas y te aburre: limpiar un archivo, armar el mismo reporte, escribir un query parecido al de siempre.</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="num">2</span>
+    <div class="body">
+      <h4>Pedí, pero verificá todo</h4>
+      <p>Dale el contexto completo y pedile el resultado. Después comparalo con lo que harías a mano una o dos veces, hasta que confíes en el patrón. La confianza se gana midiendo, no suponiendo.</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="num">3</span>
+    <div class="body">
+      <h4>Quedate con el criterio</h4>
+      <p>A medida que delegás lo mecánico, invertí el tiempo que ganás en lo que la IA no puede hacer: entender el negocio, cuestionar los números y decidir mejor. Ahí está tu valor, y ahí no te reemplaza nadie.</p>
+    </div>
+  </div>
+
+  <h2>En una línea</h2>
+  <p>La IA no viene a reemplazar al que entiende de datos: viene a liberarlo de lo tedioso para que haga más de lo que sí importa. Delegá lo mecánico, quedate con el criterio, y verificá siempre. El que sabe qué preguntar y qué desconfiar es el que gana.</p>
+</article>
+
+<div class="cta">
+  <h3>Más sobre <em>datos e IA.</em></h3>
+  <p>Escribo seguido sobre medición, analítica e inteligencia artificial, explicado simple. Si te sirvió, en LinkedIn comparto más.</p>
+  <div class="cta-links">
+    <a href="https://www.linkedin.com/in/santiago-tito-ai/" target="_blank" rel="noopener">LinkedIn <span>Seguir</span></a>
+  </div>
+  <a class="back" href="index.html">←&nbsp; Ver todos los recursos</a>
+</div>
+
+<footer class="wrap">
+  <span>Santiago Tito — Data &amp; AI</span>
+  <span>Quito, Ecuador · © <span id="y"></span></span>
+</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

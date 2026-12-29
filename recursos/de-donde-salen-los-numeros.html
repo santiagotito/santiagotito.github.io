@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WJRPF2ND');</script>
+<!-- End Google Tag Manager -->
+
+<title>De dónde salen los números de una empresa (y dónde se distorsionan) — Santiago Tito</title>
+<meta name="description" content="Un número en un reporte no nace solo: recorre una cadena desde el dato crudo hasta la decisión. Entender esa cadena es la diferencia entre confiar ciego y saber cuándo desconfiar. Por Santiago Tito.">
+<meta name="author" content="Santiago Tito">
+<link rel="canonical" href="https://santiagotito.github.io/recursos/de-donde-salen-los-numeros.html">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="datos, analítica, finanzas, métricas, reportes gerenciales, calidad de datos, toma de decisiones, business intelligence">
+<meta property="og:type" content="article">
+<meta property="og:title" content="De dónde salen los números de una empresa (y dónde se distorsionan)">
+<meta property="og:description" content="Un número en un reporte recorre una cadena desde el dato crudo hasta la decisión. Entenderla es saber cuándo confiar y cuándo desconfiar.">
+<meta property="og:url" content="https://santiagotito.github.io/recursos/de-donde-salen-los-numeros.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Article",
+  "headline":"De dónde salen los números de una empresa (y dónde se distorsionan)",
+  "description":"La cadena que recorre un número desde el dato crudo hasta la decisión, y los puntos donde se distorsiona.",
+  "author":{"@type":"Person","name":"Santiago Tito","url":"https://santiagotito.github.io/"},
+  "publisher":{"@type":"Person","name":"Santiago Tito"},
+  "inLanguage":"es",
+  "about":["Datos","Analítica","Finanzas","Calidad de datos","Toma de decisiones"],
+  "mainEntityOfPage":"https://santiagotito.github.io/recursos/de-donde-salen-los-numeros.html"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0d0d0f; --ink:#ece9e2; --mut:#8a867d; --faint:#575349;
+    --line:rgba(236,233,226,.14); --amber:#c9a24b;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--amber);color:#0d0d0f}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .read-wrap{max-width:720px;margin:0 auto;padding:0 32px}
+
+  .kicker{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+
+  .top{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+  .top .name{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+  .top nav{display:flex;gap:28px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .top nav a:hover{color:var(--amber)}
+  @media(max-width:640px){.top nav{display:none}}
+
+  .art-head{padding:clamp(60px,11vw,120px) 0 clamp(36px,6vw,56px);border-bottom:1px solid var(--line)}
+  .art-head .cat{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:1rem}
+  .art-head h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.03;letter-spacing:-.02em;margin:20px 0 26px}
+  .art-head .dek{font-family:var(--serif);font-weight:300;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.4;color:var(--mut)}
+  .byline{display:flex;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .byline b{color:var(--ink);font-weight:600}
+
+  article{padding:clamp(44px,7vw,72px) 0 20px}
+  article h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;letter-spacing:-.01em;margin:52px 0 20px}
+  article h2 .n{font-style:italic;color:var(--amber);margin-right:.4em}
+  article p{font-size:1.1rem;color:#d7d3ca;margin:0 0 22px}
+  article p.lead{font-size:1.22rem;color:var(--ink)}
+  article strong{color:var(--ink);font-weight:600}
+  article em{color:var(--amber);font-style:italic}
+  .tell{margin:22px 0 10px;padding:18px 24px;border:1px solid var(--line);border-left:2px solid var(--amber)}
+  .tell b{display:block;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+  .tell p{font-size:1.02rem;margin:0;color:#cfcbc2}
+  blockquote{border-left:2px solid var(--amber);padding:6px 0 6px 26px;margin:38px 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.35;color:var(--ink)}
+
+  .step{display:flex;gap:22px;margin:26px 0;align-items:flex-start}
+  .step .num{font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--amber);line-height:1;flex-shrink:0;min-width:46px}
+  .step .body h4{font-family:var(--sans);font-weight:600;font-size:1.12rem;color:var(--ink);margin:4px 0 8px}
+  .step .body p{font-size:1.05rem;margin:0;color:#cfcbc2}
+
+  .cta{margin:70px auto 0;max-width:720px;padding:46px 0 10px;border-top:1px solid var(--line)}
+  .cta h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;letter-spacing:-.01em}
+  .cta h3 em{font-style:italic;color:var(--amber)}
+  .cta p{color:var(--mut);margin-top:16px;font-size:1.05rem;max-width:52ch}
+  .cta-links{margin-top:30px;display:flex;flex-direction:column;gap:2px;max-width:420px}
+  .cta-links a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:1.05rem;transition:.25s}
+  .cta-links a:hover{padding-left:10px;color:var(--amber)}
+  .cta-links a span{color:var(--faint);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+
+  .back{display:inline-flex;align-items:center;gap:10px;margin:60px 0 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:gap .25s}
+  .back:hover{gap:16px;color:var(--amber)}
+
+  footer{padding:50px 0;margin-top:70px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--faint);font-size:.8rem;letter-spacing:.06em;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJRPF2ND"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="wrap">
+  <div class="top">
+    <a class="name" href="../index.html">Santiago Tito</a>
+    <nav>
+      <a href="../index.html#trabajo">Qué hago</a>
+      <a href="index.html">Recursos</a>
+      <a href="https://www.linkedin.com/in/santiago-tito-ai/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</div>
+
+<div class="read-wrap">
+  <div class="art-head">
+    <span class="cat">Finanzas · Datos</span>
+    <h1>De dónde salen los números de una empresa</h1>
+    <p class="dek">El número que ves en un reporte no nació ahí. Recorrió una cadena larga desde que alguien lo registró hasta que llegó a tu pantalla. Entender esa cadena es la diferencia entre confiar ciego y saber cuándo desconfiar.</p>
+    <div class="byline">
+      <span>Por <b>Santiago Tito</b></span>
+      <span>Quito, Ecuador</span>
+      <span>6 min de lectura</span>
+    </div>
+  </div>
+</div>
+
+<article class="read-wrap">
+  <p class="lead">“Las ventas del mes fueron 248.000.” Ese número aparece limpio en un reporte, con dos decimales y un color verde. Parece un hecho. Pero no nació limpio: recorrió cuatro etapas, y en cada una pudo deformarse. Vengo de finanzas antes que de datos, y esa mirada me enseñó algo que el que solo mira el dashboard no ve: todo número tiene una historia, y conviene conocerla.</p>
+
+  <h2><span class="n">01</span>La cadena que recorre un número</h2>
+  <p>Desde que algo pasa en el mundo real hasta que es un número en un reporte, hay cuatro eslabones:</p>
+
+  <p><strong>1. El dato crudo.</strong> Alguien —o un sistema— registra que pasó algo: una venta, un clic, un pago. Es el nacimiento del número, y el punto más frágil: si se registra mal, tarde o incompleto, todo lo que venga después hereda el error.</p>
+
+  <p><strong>2. La transformación.</strong> Ese dato crudo se limpia, se agrupa, se cruza con otros. Se decide qué cuenta como “venta” (¿la orden?, ¿el pago?, ¿el envío?), se descartan duplicados, se convierten monedas. Acá se toman decisiones que casi nadie ve y que cambian el resultado.</p>
+
+  <p><strong>3. La métrica.</strong> El dato transformado se convierte en el número que se muestra: un total, un promedio, un porcentaje. Elegir <em>cómo</em> se calcula —promedio o mediana, con impuestos o sin— es una decisión más, y no siempre la obvia es la correcta.</p>
+
+  <p><strong>4. La decisión.</strong> El último eslabón: alguien lee el número y actúa. Si confió sin entender de dónde salió, está decidiendo sobre una cadena que no revisó.</p>
+
+  <blockquote>Un número es la punta de un iceberg. Lo que decide si es confiable está debajo, en cómo se construyó.</blockquote>
+
+  <h2><span class="n">02</span>Dónde se distorsionan</h2>
+  <p>Los números rara vez se rompen por mala fe. Se deforman en lugares específicos y repetidos:</p>
+
+  <p><strong>En la definición.</strong> El problema más común y silencioso. Dos áreas reportan “ventas” distintas porque una cuenta la orden y la otra el cobro. Ninguna miente; usan definiciones diferentes. Si no sabés cuál usa tu reporte, no sabés qué estás mirando.</p>
+
+  <p><strong>En el momento del corte.</strong> Una venta del 31 que se registra el 1 del mes siguiente cambia el total de dos meses. Multiplicá eso por cientos de operaciones y el número del mes depende de dónde pusiste la línea.</p>
+
+  <p><strong>En el promedio que esconde.</strong> “El ticket promedio es 85.” Pero si tenés unos pocos clientes enormes y muchos chiquitos, el promedio miente: ningún cliente real se parece a ese 85. La métrica elegida puede ocultar justo lo que importa.</p>
+
+  <div class="tell"><b>La pregunta que lo cambia todo</b><p>Frente a cualquier número importante, preguntá: “¿Cómo se calcula exactamente esto?”. No es desconfianza, es profesionalismo. La respuesta te dice si podés apoyar una decisión en ese número o si primero hay que revisarlo. Si nadie sabe contestarla, ahí tenés tu primer problema.</p></div>
+
+  <h2><span class="n">03</span>Cómo leer un número con criterio</h2>
+
+  <div class="step">
+    <span class="num">1</span>
+    <div class="body">
+      <h4>Preguntá por la definición</h4>
+      <p>Antes de usar un número para decidir, asegurate de qué cuenta exactamente. “Ventas” puede ser órdenes, cobros o facturación. Saber cuál es la mitad del trabajo, y casi nadie la hace.</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="num">2</span>
+    <div class="body">
+      <h4>Buscá la fuente, no el reporte</h4>
+      <p>El reporte es el final de la cadena. Cuando un número te sorprende, subí un eslabón: mirá de dónde salió. Muchas veces el “error” estaba en la transformación, no en la realidad.</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="num">3</span>
+    <div class="body">
+      <h4>Cruzá con algo independiente</h4>
+      <p>Un número gana confianza cuando coincide, más o menos, con otro que salió por un camino distinto. Si las ventas del sistema y el dinero que entró a la cuenta cuadran razonablemente, podés confiar. Si no, hay algo que entender antes de decidir.</p>
+    </div>
+  </div>
+
+  <h2>En una línea</h2>
+  <p>Ningún número importante debería usarse sin saber de dónde viene. Entender la cadena —dato, transformación, métrica, decisión— es lo que separa al que confía ciego del que sabe cuándo un número merece confianza y cuándo merece una pregunta. Esa pregunta, hecha a tiempo, ahorra decisiones caras.</p>
+</article>
+
+<div class="cta">
+  <h3>Más sobre <em>datos e IA.</em></h3>
+  <p>Escribo seguido sobre medición, analítica e inteligencia artificial, explicado simple. Si te sirvió, en LinkedIn comparto más.</p>
+  <div class="cta-links">
+    <a href="https://www.linkedin.com/in/santiago-tito-ai/" target="_blank" rel="noopener">LinkedIn <span>Seguir</span></a>
+  </div>
+  <a class="back" href="index.html">←&nbsp; Ver todos los recursos</a>
+</div>
+
+<footer class="wrap">
+  <span>Santiago Tito — Data &amp; AI</span>
+  <span>Quito, Ecuador · © <span id="y"></span></span>
+</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
